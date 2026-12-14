@@ -112,4 +112,37 @@ describe('Time Component', () => {
       assert.equal(timeComponent.rawData, '03:03');
     });
   });
+
+  it('Should submit a valid time when the display format differs from the data format', (done) => {
+    const formElement = document.createElement('div');
+    const form = new Webform(formElement);
+    form.setForm({
+      components: [
+        {
+          type: 'time',
+          key: 'time',
+          label: 'Time',
+          input: true,
+          format: 'HH:mm',
+          dataFormat: 'HH:mm:ss',
+          validate: { required: true },
+        },
+      ],
+    }).then(() => {
+      const component = form.getComponent('time');
+      Harness.setInputValue(component, 'data[time]', '10:30');
+      setTimeout(() => {
+        form.submit()
+          .then((submission) => {
+            assert.equal(component.errors.length, 0, 'Should not have an error');
+            assert.equal(submission.data.time, '10:30:00', 'Should submit the value in the data format');
+            done();
+          })
+          .catch((errors) => {
+            const messages = [].concat(errors).map((error) => error && error.message);
+            done(new Error(`Submission was blocked: ${messages.join(', ')}`));
+          });
+      }, 300);
+    }).catch(done);
+  });
 });
