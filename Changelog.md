@@ -4,6 +4,10 @@ All notable changes to this project will be documented in this file
 The format is based on [Keep a Changelog](http://keepachangelog.com/)
 and this project adheres to [Semantic Versioning](http://semver.org/).
 
+## [@aot-technologies/formiojs 2.1.3]
+### Fixed
+ - Fixed the Time component failing validation and blocking submission when its display `format` differs from its `dataFormat` (e.g. `HH:mm` vs `HH:mm:ss`). Removed the `validationValue` override in `Time.js` so the value is now validated in the data format.
+
 ## [@aot-technologies/formiojs 2.1.1]
 ### Fixed
  - Fixed the return object from the `upload` method in the File Upload `File.js` component that was causing the component to throw the error: `Uncaught (in promise) undefined`
